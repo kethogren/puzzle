@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe9ff">
+<title>Number Vault – puzzle arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+<main id="app">
+
+<section id="menu" class="scr on">
+  <div class="logo">
+    <div id="hero"></div>
+    <h1>Number<span>Vault</span></h1>
+    <p>The puzzle arcade for sharp eyes</p>
+  </div>
+  <div class="stack">
+    <button class="btn main" id="bplay" data-a="play">▶ Play</button>
+    <div class="mg">
+      <button class="btn tq" data-a="levels">🗺️ Levels</button>
+      <button class="btn pu" data-a="cats">🧩 Categories</button>
+      <button class="btn or" id="bdaily" data-a="daily">📅 Daily</button>
+      <button class="btn" data-a="stats">📊 Stats</button>
+      <button class="btn" data-a="how">❔ How to play</button>
+      <button class="btn" data-a="settings">⚙️ Settings</button>
+    </div>
+  </div>
+</section>
+
+<section id="levels" class="scr">
+  <header class="bar"><button class="btn sm" data-a="menu">‹ Menu</button><h2>Levels</h2></header>
+  <div id="grid"></div>
+  <p class="sub">New puzzle types unlock as you climb. Finish a level to open the next one.</p>
+</section>
+
+<section id="cats" class="scr">
+  <header class="bar"><button class="btn sm" data-a="menu">‹ Menu</button><h2>Categories</h2></header>
+  <div id="cgrid"></div>
+  <p class="sub">Tap an unlocked category for a quick run of its puzzles at your current level.</p>
+</section>
+
+<section id="settings" class="scr">
+  <header class="bar"><button class="btn sm" data-a="menu">‹ Menu</button><h2>Settings</h2></header>
+  <div class="stack">
+    <button class="btn" id="snd" data-a="snd">Sound</button>
+    <button class="btn" id="prac" data-a="prac">Practice</button>
+    <button class="btn ghost" id="rst" data-a="rst">🗑️ Reset progress</button>
+  </div>
+  <p class="sub">Practice mode removes the timer for levels and category runs. Progress and stars are only earned in timed play. The Daily Challenge is always timed.</p>
+</section>
+
+<section id="how" class="scr">
+  <header class="bar"><button class="btn sm" data-a="menu">‹ Menu</button><h2>How to play</h2></header>
+  <div class="card txt">
+    <p>Solve every puzzle in a level before the shared clock runs out. Observe first, calculate second.</p>
+    <ul>
+      <li><b>Hands-on puzzles:</b> drag pieces onto the board (tap a piece to turn it), turn pipes so water flows, slide tiles, flip lamps, paint a mirror image, place number tiles into an equation.</li>
+      <li><b>Tap to answer:</b> tapping an answer locks it in. Typed answers send on Enter or Go, grids check themselves when the last cell is filled, and matchsticks check after your last move.</li>
+      <li><b>Wrong answer:</b> −4 seconds, −20 points and your streak resets.</li>
+      <li><b>Combos:</b> each correct answer in a row raises your multiplier.</li>
+      <li><b>Speed:</b> beat the par time for bonus points.</li>
+      <li><b>Hints:</b> 3 per level, −25 points each. They nudge, never solve.</li>
+      <li><b>Daily Challenge:</b> five puzzles from five categories, the same for everyone today, double points.</li>
+    </ul>
+    <p>Magic squares: every row, column and diagonal adds to the same total. Matchsticks: tap a stick to lift it, then tap an empty spot.</p>
+  </div>
+</section>
+
+<section id="stats" class="scr">
+  <header class="bar"><button class="btn sm" data-a="menu">‹ Menu</button><h2>Statistics</h2></header>
+  <div class="card txt" id="stx"></div>
+</section>
+
+<section id="game" class="scr">
+  <header class="hud">
+    <div class="rw"><svg class="ring" viewBox="0 0 44 44"><circle class="rb" cx="22" cy="22" r="19"/><circle id="rp" cx="22" cy="22" r="19"/></svg><b id="tm"></b></div>
+    <div><small id="tier"></small><b id="lvl"></b></div>
+    <div><small>Score</small><b id="sc">0</b></div>
+    <div><small>Streak</small><b id="stk">0</b></div>
+    <button class="btn sm" data-a="pause" aria-label="Pause">❚❚</button>
+  </header>
+  <div class="prog" id="prog"></div>
+  <div class="board"><div id="ptype"></div><div id="q"></div></div>
+  <div id="hint"></div>
+  <div id="opts"></div>
+  <div class="ctl">
+    <input id="inp" autocomplete="off" autocapitalize="off" enterkeyhint="go" placeholder="Type your answer" aria-label="Your answer">
+  </div>
+  <div class="ctl2"><button class="btn sm" data-a="hint" id="hb">Hint (3)</button><span id="msg"></span></div>
+</section>
+
+</main>
+
+<div class="ov" id="pause"><div class="card">
+  <h2>Paused</h2>
+  <button class="btn main" data-a="resume">Resume</button>
+  <button class="btn" data-a="restart">Restart</button>
+  <button class="btn" data-a="menu">Main menu</button>
+</div></div>
+
+<div class="ov" id="win"><div class="card">
+  <h2 id="wt">Level complete</h2>
+  <div class="stars" id="wstars"></div>
+  <div class="big" id="wsc">0</div>
+  <p id="wtm"></p>
+  <p class="tag" id="wmsg"></p>
+  <button class="btn main" data-a="next" id="wnext">Next level</button>
+  <button class="btn" data-a="replay">Replay</button>
+  <button class="btn ghost" data-a="menu">Main menu</button>
+</div></div>
+
+<div class="ov" id="over"><div class="card">
+  <h2>Time's up</h2>
+  <div class="big" id="osc">0</div>
+  <p id="ook"></p>
+  <p id="obest"></p>
+  <button class="btn main" data-a="replay">Retry</button>
+  <button class="btn" data-a="menu">Main menu</button>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
